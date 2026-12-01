@@ -1,0 +1,98 @@
+///Main Charcter - Create Event
+state_main = function () {
+	image_speed = 0;
+	enum RATE {
+		DEFAULT = 1,
+		STOP = 0,
+		HSP = 3,
+		VSP = 3
+	}
+	enum FRAME {
+		FIRST = 0
+	}
+	key_left = keyboard_check(ord("A"));
+	key_right = keyboard_check(ord("D"));
+	key_up = keyboard_check(ord("W"));
+	key_down = keyboard_check(ord("S"));	
+	move = key_right - key_left;
+	move2 = key_down - key_up;	
+	hsp = RATE.HSP;
+	vsp = RATE.VSP;
+	scale_change_rate = .002;
+	
+	#region Movement
+	collision(oColl_Main);
+	
+	collision(oSkeleton);
+	
+	if (move != RATE.STOP) {
+		image_speed = RATE.DEFAULT;
+		x += move * hsp;
+		if (sign(move) > RATE.STOP) {
+			sprite_index = sMC_Right;
+		}
+		else {
+			sprite_index = sMC_Left;
+		}
+	}
+	
+	if (move2 != RATE.STOP) {
+		image_speed = RATE.DEFAULT;
+		y += move2 * vsp;
+		if (sign(move2) > RATE.STOP) {
+			image_xscale += scale_change_rate;
+			image_yscale += scale_change_rate;
+			sprite_index = sMC_Down;
+		}
+		else {
+			image_xscale -= scale_change_rate;
+			image_yscale -= scale_change_rate;
+			sprite_index = sMC_Up;
+		}	
+	}
+	
+	if (abs(move) + abs(move2) = RATE.STOP) {
+		//sprite_index = sMC_Down;
+		image_index = FRAME.FIRST;
+		image_speed = RATE.STOP;
+	}
+	#endregion
+
+	#region Layer Visibility - Outside
+	if (instance_exists(oColl_Alley_1) || instance_exists(oColl_Alley_2)) {
+		if (y < oColl_Alley_2.y) {
+			layer_set_visible("Assets_2", false);
+		}
+		else if (y > oColl_Alley_2.y - oColl_Alley_2.half_width) and (y < oColl_Alley_2.y + oColl_Alley_2.half_width) {
+			layer_set_visible("Assets_2", false);		
+		}
+		else {
+			layer_set_visible("Assets_2", true);
+		}
+	
+		if (y < oColl_Alley_1.y) {
+			layer_set_visible("Assets_1",false);	
+		}
+		else if (y > oColl_Alley_1.y - oColl_Alley_1.half_width) and (y < oColl_Alley_1.y + oColl_Alley_1.half_width) {
+			//show_debug_message("IN BOX");
+			layer_set_visible("Assets_1",false);
+		}
+		else {
+			//show_debug_message("OUT OF BOX");
+			layer_set_visible("Assets_1",true);
+		}
+		//layer_set_visible("Assets_1",false)
+	}
+	#endregion
+
+	if (room = rShop) {
+		if (y + 20 > oColl_Shop_Door.y) {
+			layer_set_visible("Assets_2", true);
+		}
+		else {
+			layer_set_visible("Assets_2", false);
+		}
+	}
+}
+
+state = state_main;
