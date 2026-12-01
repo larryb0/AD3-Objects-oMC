@@ -19,11 +19,14 @@ state_main = function () {
 	hsp = RATE.HSP;
 	vsp = RATE.VSP;
 	scale_change_rate = .002;
+	collision_door_offset = 20;
 	
 	#region Movement
 	collision(oColl_Main);
 	
 	collision(oSkeleton);
+	
+	check_object_type();
 	
 	if (move != RATE.STOP) {
 		image_speed = RATE.DEFAULT;
@@ -86,11 +89,13 @@ state_main = function () {
 	#endregion
 
 	if (room = rShop) {
-		if (y + 20 > oColl_Shop_Door.y) {
+		if (y + collision_door_offset > oColl_Shop_Door.y) {
 			layer_set_visible("Assets_2", true);
+			po_Produce.visible = true;
 		}
 		else {
 			layer_set_visible("Assets_2", false);
+			po_Produce.visible = false;
 		}
 	}
 }
