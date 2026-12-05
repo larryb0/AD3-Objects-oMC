@@ -8,8 +8,8 @@ player = {
 			limes : 0,
 			oranges : 0,
 			red_onions : 0,
-			white_onions : 0
-		}
+			white_onions : 0,
+		},
 	},
 	stats : {
 		produce_carrying_capacity : 5
@@ -27,6 +27,11 @@ state_main = function () {
 	}
 	enum FRAME {
 		FIRST = 0
+	}
+	totals = {
+		inventory : {
+			produce : player.inventory.produce.apples + player.inventory.produce.lemons + player.inventory.produce.limes + player.inventory.produce.oranges + player.inventory.produce.red_onions + player.inventory.produce.white_onions
+		}
 	}
 	key_left = keyboard_check(ord("A"));
 	key_right = keyboard_check(ord("D"));
