@@ -121,7 +121,7 @@ state_main = function () {
 			po_Produce.visible = false;
 		}
 	}
-	show_debug_message("Apple Count " + string (player.inventory.produce.apples))
+	//show_debug_message("Total on hand " + string (totals.inventory.produce))
 }
 
 state = state_main;
