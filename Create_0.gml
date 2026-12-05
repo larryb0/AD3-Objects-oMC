@@ -1,4 +1,22 @@
 ///Main Charcter - Create Event
+#region Stats
+player = {
+	inventory : {
+		produce : {
+			apples : 0,
+			lemons : 0,
+			limes : 0,
+			oranges : 0,
+			red_onions : 0,
+			white_onions : 0
+		}
+	},
+	stats : {
+		produce_carrying_capacity : 5
+	}
+}
+#endregion
+
 state_main = function () {
 	image_speed = 0;
 	enum RATE {
@@ -20,24 +38,6 @@ state_main = function () {
 	vsp = RATE.VSP;
 	scale_change_rate = .002;
 	collision_door_offset = 20;
-
-	#region Stats
-	player = {
-		inventory : {
-			produce : {
-				apples : 0,
-				lemons : 0,
-				limes : 0,
-				oranges : 0,
-				red_Onions : 0,
-				white_Onions : 0
-			}
-		},
-		stats : {
-			produce_carrying_capacity : 5
-		}
-	}
-	#endregion
 	
 	#region Movement
 	collision(oColl_Main);
@@ -116,6 +116,7 @@ state_main = function () {
 			po_Produce.visible = false;
 		}
 	}
+	show_debug_message("Apple Count " + string (player.inventory.produce.apples))
 }
 
 state = state_main;
