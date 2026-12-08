@@ -12,7 +12,7 @@ player = {
 		},
 	},
 	stats : {
-		produce_carrying_capacity : 5
+		produce_carrying_capacity : 10
 	}
 }
 #endregion
@@ -121,7 +121,6 @@ state_main = function () {
 			po_Produce.visible = false;
 		}
 	}
-	//show_debug_message("Total on hand " + string (totals.inventory.produce))
 }
 
 state = state_main;
