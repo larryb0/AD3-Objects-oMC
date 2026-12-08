@@ -114,11 +114,21 @@ state_main = function () {
 	if (room = rShop) {
 		if (y + collision_door_offset > oColl_Shop_Door.y) {
 			layer_set_visible("Assets_2", true);
-			po_Produce.visible = true;
+			if (instance_exists(po_Produce)) {
+				po_Produce.visible = true;
+			}
+			if (instance_exists(po_NPC)) {
+				po_NPC.visible = true;
+			}
 		}
 		else {
 			layer_set_visible("Assets_2", false);
-			po_Produce.visible = false;
+			if (instance_exists(po_Produce)) {
+				po_Produce.visible = false;
+			}
+			if (instance_exists(po_NPC)) {
+				po_NPC.visible = false;
+			}
 		}
 	}
 }
