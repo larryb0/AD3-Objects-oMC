@@ -17,6 +17,9 @@ player = {
 }
 #endregion
 
+layer_player = layer_get_id("Player");
+layer_player_foreground = layer_get_id("Player_Foreground");
+
 state_main = function () {
 	image_speed = 0;
 	enum RATE {
@@ -111,6 +114,7 @@ state_main = function () {
 	}
 	#endregion
 
+	#region Layer Visibility - Shop
 	if (room = rShop) {
 		if (y + collision_door_offset > oColl_Shop_Door.y) {
 			layer_set_visible("Assets_2", true);
@@ -119,9 +123,6 @@ state_main = function () {
 			}
 			if (instance_exists(po_NPC)) {
 				po_NPC.visible = true;
-			}
-			if (instance_exists(oCheckstand_Door)) {
-				oCheckstand_Door.visible = true;
 			}
 		}
 		else {
@@ -132,11 +133,9 @@ state_main = function () {
 			if (instance_exists(po_NPC)) {
 				po_NPC.visible = false;
 			}
-			if (instance_exists(oCheckstand_Door)) {
-				oCheckstand_Door.visible = false;
-			}
 		}
 	}
+	#endregion
 }
 
 state = state_main;
