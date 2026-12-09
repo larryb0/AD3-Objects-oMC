@@ -120,6 +120,9 @@ state_main = function () {
 			if (instance_exists(po_NPC)) {
 				po_NPC.visible = true;
 			}
+			if (instance_exists(oCheckstand_Door)) {
+				oCheckstand_Door.visible = true;
+			}
 		}
 		else {
 			layer_set_visible("Assets_2", false);
@@ -128,6 +131,9 @@ state_main = function () {
 			}
 			if (instance_exists(po_NPC)) {
 				po_NPC.visible = false;
+			}
+			if (instance_exists(oCheckstand_Door)) {
+				oCheckstand_Door.visible = false;
 			}
 		}
 	}
