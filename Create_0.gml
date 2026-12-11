@@ -50,7 +50,7 @@ state_main = function () {
 	#region Movement
 	collision(oColl_Main);
 	
-	collision(oSkeleton);
+	collision(oShopkeep);
 	
 	check_object_type();
 	
