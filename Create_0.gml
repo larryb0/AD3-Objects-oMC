@@ -52,6 +52,8 @@ state_main = function () {
 	
 	collision(oShopkeep);
 	
+	collision(oSkeleton_Generic);
+	
 	check_object_type();
 	
 	if (move != RATE.STOP) {
