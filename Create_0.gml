@@ -83,7 +83,6 @@ state_main = function () {
 	}
 	
 	if (abs(move) + abs(move2) = RATE.STOP) {
-		//sprite_index = sMC_Down;
 		image_index = FRAME.FIRST;
 		image_speed = RATE.STOP;
 	}
@@ -105,14 +104,11 @@ state_main = function () {
 			layer_set_visible("Assets_1",false);	
 		}
 		else if (y > oColl_Alley_1.y - oColl_Alley_1.half_width) and (y < oColl_Alley_1.y + oColl_Alley_1.half_width) {
-			//show_debug_message("IN BOX");
 			layer_set_visible("Assets_1",false);
 		}
 		else {
-			//show_debug_message("OUT OF BOX");
 			layer_set_visible("Assets_1",true);
 		}
-		//layer_set_visible("Assets_1",false)
 	}
 	#endregion
 
