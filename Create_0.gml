@@ -9,6 +9,7 @@ player = {
 			oranges : 0,
 			red_onions : 0,
 			white_onions : 0,
+			box : false
 		},
 	},
 	stats : {
@@ -17,8 +18,17 @@ player = {
 }
 #endregion
 
+shop_exit_dimensions = {
+	max_height : sprite_get_height(sColl_Shop_Exit),
+	max_width : sprite_get_width(sColl_Shop_Exit),
+	half_width : sprite_get_width(sColl_Shop_Exit)
+}
+
 layer_player = layer_get_id("Player");
 layer_player_foreground = layer_get_id("Player_Foreground");
+shop_to_out_x = 187;
+shop_to_out_y =  700;
+on_exit = false;
 
 state_main = function () {
 	image_speed = 0;
@@ -47,12 +57,25 @@ state_main = function () {
 	scale_change_rate = .002;
 	collision_door_offset = 20;
 	
+	#region Room Transition
+	
+	#endregion
+	
 	#region Movement
 	collision(oColl_Main);
 	
 	collision(oShopkeep);
 	
 	collision(oSkeleton_Generic);
+	
+	if (room = rShop) {
+		if (x <= oColl_Shop_Exit.x + shop_exit_dimensions.half_width and x > oColl_Shop_Exit.x - shop_exit_dimensions.half_width and y >= oColl_Shop_Exit.y - shop_exit_dimensions.max_height and y < oColl_Shop_Exit.y) {
+			on_exit = true;
+		}
+		else {
+			on_exit = false;
+		}
+	}
 	
 	check_object_type();
 	
