@@ -23,12 +23,21 @@ shop_exit_dimensions = {
 	max_width : sprite_get_width(sColl_Shop_Exit),
 	half_width : sprite_get_width(sColl_Shop_Exit)
 }
+shop_enter_dimensions = {
+	max_height : sprite_get_height(sColl_Shop_Enter),
+	max_width : sprite_get_width(sColl_Shop_Enter),
+	half_height : sprite_get_height(sColl_Shop_Enter)/2,
+	half_width : sprite_get_width(sColl_Shop_Enter)/2
+}
 
 layer_player = layer_get_id("Player");
 layer_player_foreground = layer_get_id("Player_Foreground");
 shop_to_out_x = 187;
 shop_to_out_y =  700;
+out_to_shop_x = 568;
+out_to_shop_y = 564;
 on_exit = false;
+on_enter = false;
 
 state_main = function () {
 	image_speed = 0;
@@ -57,17 +66,7 @@ state_main = function () {
 	scale_change_rate = .002;
 	collision_door_offset = 20;
 	
-	#region Room Transition
-	
-	#endregion
-	
-	#region Movement
-	collision(oColl_Main);
-	
-	collision(oShopkeep);
-	
-	collision(oSkeleton_Generic);
-	
+	#region Room Door Checks
 	if (room = rShop) {
 		if (x <= oColl_Shop_Exit.x + shop_exit_dimensions.half_width and x > oColl_Shop_Exit.x - shop_exit_dimensions.half_width and y >= oColl_Shop_Exit.y - shop_exit_dimensions.max_height and y < oColl_Shop_Exit.y) {
 			on_exit = true;
@@ -76,6 +75,22 @@ state_main = function () {
 			on_exit = false;
 		}
 	}
+	if (room == rOutside) {
+		if (x <= oColl_Shop_Enter.x + shop_enter_dimensions.half_width and x > oColl_Shop_Enter.x - shop_enter_dimensions.half_width and y >= oColl_Shop_Enter.y - shop_enter_dimensions.half_height and y < oColl_Shop_Enter.y + shop_enter_dimensions.half_height) {
+			on_enter = true;
+		}
+		else {
+			on_enter = false;
+		}
+	}
+	#endregion
+	
+	#region Movement
+	collision(oColl_Main);
+	
+	collision(oShopkeep);
+	
+	collision(oSkeleton_Generic);
 	
 	check_object_type();
 	
